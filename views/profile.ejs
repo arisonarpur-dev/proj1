@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f7f7f7;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: none;
+        }
+        .btn {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none; /* removes underline for <a> */
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .logout {
+            float: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Logout styled as button -->
+        <a href="/logout" class="btn logout">Logout</a>
+
+        <h1>Hello, <%= user.name %></h1>
+        <h2>Create a Post</h2>
+        <form action="/post" method="POST">
+            <textarea name="content" placeholder="What's on your mind?"></textarea>
+            <br>
+            <button type="submit" class="btn">Post</button>
+        </form>
+    </div>
+</body>
+</html>
